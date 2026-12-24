@@ -308,7 +308,28 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
         margin: 2,
         color: { dark: fg, light: bg },
       })
-      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'oriz-qr.svg')
+      let output = svg
+      if (logo) {
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+        const root = doc.documentElement as unknown as SVGSVGElement
+        const { x, y, size, pad } = logoBounds(root.viewBox.baseVal.width)
+        const backing = doc.createElementNS('http://www.w3.org/2000/svg', 'rect')
+        backing.setAttribute('x', String(x - pad))
+        backing.setAttribute('y', String(y - pad))
+        backing.setAttribute('width', String(size + pad * 2))
+        backing.setAttribute('height', String(size + pad * 2))
+        backing.setAttribute('fill', '#ffffff')
+        const image = doc.createElementNS('http://www.w3.org/2000/svg', 'image')
+        image.setAttribute('x', String(x))
+        image.setAttribute('y', String(y))
+        image.setAttribute('width', String(size))
+        image.setAttribute('height', String(size))
+        image.setAttribute('preserveAspectRatio', 'none')
+        image.setAttribute('href', logo)
+        root.append(backing, image)
+        output = new XMLSerializer().serializeToString(doc)
+      }
+      downloadBlob(new Blob([output], { type: 'image/svg+xml' }), 'oriz-qr.svg')
     }
   }
 
@@ -347,7 +368,8 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
                 id="ai"
                 className="min-w-0 flex-1"
                 value={aiPrompt}
-                placeholder='e.g. "wifi for guests, password hunter2"'
+                placeholder='e.g. "a URL code for https://example.com"'
+                aria-describedby="ai-privacy"
                 onChange={(e) => setAiPrompt(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && runAi()}
               />
@@ -355,6 +377,9 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
                 {aiBusy ? 'Working...' : 'Auto-fill'}
               </Button>
             </div>
+            <p id="ai-privacy" className="text-xs text-muted-foreground">
+              Auto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.
+            </p>
             {aiMsg && (
               <p className="text-xs text-muted-foreground" aria-live="polite">
                 {aiMsg}
@@ -490,16 +515,19 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
   )
 }
 
+function logoBounds(width: number) {
+  const size = width * 0.22
+  const x = (width - size) / 2
+  return { x, y: x, size, pad: size * 0.12 }
+}
+
 /** Punch a white square + center the logo image onto the QR canvas. */
 function drawLogo(canvas: HTMLCanvasElement, dataUrl: string) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const img = new Image()
   img.onload = () => {
-    const size = canvas.width * 0.22
-    const x = (canvas.width - size) / 2
-    const y = (canvas.height - size) / 2
-    const pad = size * 0.12
+    const { x, y, size, pad } = logoBounds(canvas.width)
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(x - pad, y - pad, size + pad * 2, size + pad * 2)
     ctx.drawImage(img, x, y, size, size)
@@ -515,33 +543,44 @@ function Scanner() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const rafRef = useRef<number>(0)
+  const cameraRequestRef = useRef(0)
   const imageInputRef = useRef<HTMLInputElement>(null)
 
   const stop = useCallback(() => {
+    cameraRequestRef.current += 1
     setScanning(false)
     cancelAnimationFrame(rafRef.current)
     streamRef.current?.getTracks().forEach((t) => t.stop())
     streamRef.current = null
+    if (videoRef.current) videoRef.current.srcObject = null
   }, [])
 
   useEffect(() => stop, [stop])
 
   const startCamera = async () => {
+    stop()
+    const request = cameraRequestRef.current
     setErr('')
     setResult('')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-      streamRef.current = stream
       const video = videoRef.current
-      if (!video) return
+      if (request !== cameraRequestRef.current || !video) {
+        stream.getTracks().forEach((t) => t.stop())
+        return
+      }
+      streamRef.current = stream
       video.srcObject = stream
       await video.play()
+      if (request !== cameraRequestRef.current) return
       setScanning(true)
       const jsQR = (await import('jsqr')).default
+      if (request !== cameraRequestRef.current) return
       const canvas = document.createElement('canvas')
       const ctx = canvas.getContext('2d', { willReadFrequently: true })
       const tick = () => {
-        if (!streamRef.current || !ctx || video.readyState !== video.HAVE_ENOUGH_DATA) {
+        if (request !== cameraRequestRef.current) return
+        if (!ctx || video.readyState !== video.HAVE_ENOUGH_DATA) {
           rafRef.current = requestAnimationFrame(tick)
           return
         }
@@ -559,6 +598,7 @@ function Scanner() {
       }
       rafRef.current = requestAnimationFrame(tick)
     } catch (e) {
+      if (request !== cameraRequestRef.current) return
       setErr(e instanceof Error ? e.message : 'Camera access denied')
       stop()
     }

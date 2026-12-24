@@ -13,7 +13,7 @@ interface Props {
 const ORIGIN = 'https://qr.oriz.in'
 const {
   title = 'QR Code Generator & Scanner — free, no signup | Oriz QR',
-  description = 'Free online QR code generator & scanner — make QR codes for URLs, Wi-Fi, contacts, UPI, email & SMS with custom colors and a logo, then scan any code with your camera. 100% in your browser, no upload, no signup.',
+  description = 'Free QR generator & scanner with custom colors and logos. Manual generation and scanning stay on-device; optional AI auto-fill sends your prompt to external AI providers. No signup.',
 } = Astro.props
 
 const ogImage = new URL('/screenshots/desktop.png', Astro.site ?? ORIGIN).href
@@ -70,12 +70,12 @@ const more = [
   <Footer
     slot="footer"
     name="Oriz QR"
-    blurb="Free QR code generator and scanner. Everything runs locally in your browser with no upload and no signup."
+    blurb="Free QR code generator and scanner. Manual generation and scanning stay on-device. Optional AI auto-fill sends your prompt to external AI providers. No signup."
     sectionTitle="QR Studio"
     links={nav}
     toolsTitle="QR Types"
     tools={tools}
     more={more}
-    credit="Runs 100% client-side."
+    credit="Manual QR tools run on-device."
   />
 </Base>

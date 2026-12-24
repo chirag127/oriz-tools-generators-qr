@@ -1,12 +1,7 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
-
-html {
-  font-size: 18px;
-}
+@import '@chirag127/oriz-shell/shell.css';
 
 body {
-  font-family: var(--font-sans);
   line-height: 1.6;
 }
 
@@ -28,6 +23,33 @@ article section li,
   max-width: 70ch;
 }
 
+.qr-content :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.qr-content :where(p, li) {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.qr-studio :where(.grid) > *,
+.qr-studio :where(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .qr-canvas {
   image-rendering: pixelated;
+}
+
+@media (max-width: 63.999rem) {
+  #qr-side.-translate-x-full {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #qr-side {
+    transition: none;
+  }
 }

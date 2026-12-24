@@ -29,7 +29,7 @@ export default defineConfig({
         orientation: 'any',
         background_color: '#ffffff',
         theme_color: '#ffffff',
-        description: 'Generate & scan QR codes in your browser — 100% client-side, no upload.',
+        description: 'Generate & scan QR codes on-device. Optional AI auto-fill sends your prompt to external AI providers.',
         categories: ['tools'],
         lang: 'en',
         dir: 'ltr',

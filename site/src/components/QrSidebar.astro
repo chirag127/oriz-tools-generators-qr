@@ -21,7 +21,7 @@ const { toc } = Astro.props
 <aside
   id="qr-side"
   aria-label="QR studio navigation"
-  class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card"
+  class="fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card"
 >
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
@@ -33,7 +33,7 @@ const { toc } = Astro.props
     <ul class="grid gap-1">
       {toc.map((item) => (
         <li>
-          <a href={`#${item.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}>
+          <a href={`#${item.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-8 w-full justify-start rounded-none whitespace-normal text-left')}>
             {item.label}
           </a>
         </li>
@@ -49,7 +49,7 @@ const { toc } = Astro.props
           <a
             href={`#type-${t.id}`}
             data-qr-select-type={t.id}
-            class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}
+            class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-8 w-full justify-start rounded-none whitespace-normal text-left')}
           >
             {t.label} QR code
           </a>
@@ -65,7 +65,7 @@ const { toc } = Astro.props
         <a
           href="#scan"
           data-qr-select-mode="scan"
-          class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}
+          class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-8 w-full justify-start rounded-none whitespace-normal text-left')}
         >
           Camera &amp; image scanner
         </a>
@@ -86,9 +86,22 @@ const { toc } = Astro.props
       if (bd) bd.classList.toggle('hidden', !v)
       openBtn.setAttribute('aria-expanded', String(v))
     }
-    openBtn.addEventListener('click', function () { setOpen(true) })
-    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false) })
-    if (bd) bd.addEventListener('click', function () { setOpen(false) })
+    function dismiss() {
+      setOpen(false)
+      openBtn.focus()
+    }
+    openBtn.addEventListener('click', function () {
+      setOpen(true)
+      if (closeBtn) closeBtn.focus()
+    })
+    if (closeBtn) closeBtn.addEventListener('click', dismiss)
+    if (bd) bd.addEventListener('click', dismiss)
+    side.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && openBtn.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault()
+        dismiss()
+      }
+    })
     side.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { setOpen(false) })
     })

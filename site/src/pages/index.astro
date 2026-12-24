@@ -78,7 +78,7 @@ const features = [
   {
     category: 'Privacy',
     title: 'Private & free',
-    text: 'No server uploads, no accounts, no watermarks, and no tracking. Your data never leaves your device.',
+    text: 'Manual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.',
   },
 ]
 
@@ -101,7 +101,7 @@ const faqs = [
   {
     question: 'Does Oriz QR upload my Wi-Fi password, UPI ID, or contact details?',
     answer:
-      'No. QR code generation and image/camera scanning run 100% locally inside your browser. Only the optional AI Describe button sends your prompt text to a client-side AI provider.',
+      'Manual QR code generation and image/camera scanning run locally inside your browser. Optional AI auto-fill sends your prompt to external AI providers; do not enter passwords or personal information there.',
   },
   {
     question: 'Do these QR codes expire or have scan limits?',
@@ -124,16 +124,16 @@ const faqs = [
 <Base>
   <div class="flex w-full flex-col gap-6 lg:flex-row lg:gap-8">
     <QrSidebar toc={toc} />
-    <article class="min-w-0 flex-1">
+    <article class="qr-content min-w-0 flex-1">
       <div class="space-y-2">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Free QR Code Generator &amp; Scanner</h1>
         <p class="lede text-lg text-muted-foreground">
           Make QR codes for links, Wi-Fi, contacts, UPI, email &amp; SMS, then scan any code with your camera.
-          No upload, no signup, nothing leaves your device.
+          Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.
         </p>
       </div>
 
-      <section id="studio" aria-label="QR studio" class="mt-6 scroll-mt-4">
+      <section id="studio" aria-label="QR studio" class="qr-studio mt-6 scroll-mt-4">
         <Card><CardContent><Studio client:load /></CardContent></Card>
       </section>
 

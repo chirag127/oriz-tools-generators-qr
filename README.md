@@ -11,7 +11,7 @@
 
 If this is useful, please ⭐ [star the repo](https://github.com/chirag127/oriz-qr) — it helps others find it.
 
-**100% client-side — no upload, no signup, free.** Every payload is built and every code is decoded on your device; nothing touches a server.
+**Manual generation and scanning stay on-device — no signup, free.** Optional AI auto-fill sends the prompt you enter to external AI providers. Do not include passwords or personal information in that prompt.
 
 ## How it works
 
@@ -36,7 +36,7 @@ flowchart LR
 - **Restyle** — pick any ink + paper color, add a logo overlay, choose error-correction (L/M/Q/H).
 - **Export** — download as PNG (canvas) or crisp SVG (vector).
 - **Scan** — live camera decode (`getUserMedia` + `jsQR`) or decode a dropped/picked image.
-- **AI describe (optional)** — type "wifi for guests, password hunter2" and it fills the right fields. Uses the shared `@chirag127/oz-ai` g4f client with multi-provider failover; if AI is down the tool still works.
+- **AI describe (optional)** — type "a URL code for https://example.com" and it fills the right fields. Sends that prompt through the shared `@chirag127/oz-ai` client to external AI providers. Do not include passwords or personal information. If AI is down, manual entry still works.
 - **PWA-installable**, offline-capable after first load.
 
 ## Tech stack
@@ -76,7 +76,7 @@ npm run deploy     # build + wrangler pages deploy
 
 ## Configuration
 
-No configuration required — the app is fully client-side. The optional AI feature uses the keyless `@chirag127/oz-ai` g4f client (no API key, no env vars).
+No configuration is required for manual generation or scanning. Optional AI auto-fill uses the shared `@chirag127/oz-ai` client and sends your entered prompt to external AI providers; it is not an on-device AI feature.
 
 ## Part of the oriz family
 
@@ -92,4 +92,4 @@ Stable and live at https://qr.oriz.in.
 
 ## License
 
-AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
+MIT © Chirag Singhal — chirag@oriz.in
