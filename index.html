@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About oriz-qr — QR studio (generate + scan)</title>
+<meta name="description" content="About oriz-qr: a free, 100% client-side QR code studio. Generate QR codes for links, Wi-Fi, vCard and UPI, customize + scan — nothing leaves your device." />
+<link rel="canonical" href="https://chirag127.github.io/oriz-qr/" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1" class="oriz-page oriz-reading">
+  <span class="badge">About this project</span>
+  <h1>oriz-qr</h1>
+  <p class="lede">A free, 100% client-side <strong>QR studio</strong>: generate (URL / Wi-Fi / vCard / UPI &amp; more), customize, and scan — all in your browser.</p>
+
+  <p class="note">This is the project info page. Looking for the tool itself? Open the live app below.</p>
+
+  <div class="cta">
+    <a class="btn btn--primary" href="https://qr.oriz.in">Open the live app →</a>
+    <a class="btn" href="https://github.com/chirag127/oriz-qr">Source on GitHub</a>
+    <a class="btn" href="https://qr.oriz.in/llms.txt">llms.txt</a>
+  </div>
+
+  <h2>What it is</h2>
+  <div class="oriz-card">
+    <p style="margin:.2rem 0">oriz-qr generates QR codes for seven payload types and scans QR codes back — entirely on your device. Build a code, restyle it, add a logo, export PNG or SVG; or switch to Scan to read a code with your camera or from an image.</p>
+  </div>
+
+  <h2>Key features</h2>
+  <ul>
+    <li><strong>7 payload types</strong> — URL, text, Wi-Fi, contact (vCard 3.0), UPI payment, email, SMS.</li>
+    <li><strong>Customize</strong> — any ink + paper color, center logo overlay, error-correction L/M/Q/H.</li>
+    <li><strong>Export</strong> — download PNG (raster) or SVG (vector).</li>
+    <li><strong>Scan</strong> — live camera decode or drop/pick a QR image; open-link + copy actions.</li>
+    <li><strong>AI describe (optional)</strong> — type plain language and it picks the type + fills fields.</li>
+  </ul>
+
+  <h2>Tech</h2>
+  <ul>
+    <li>Client-only <strong>Astro</strong> + React 19 islands + Tailwind v4 — static, no backend.</li>
+    <li><strong>g4f AI</strong> via <code>@chirag127/oz-ai</code> (keyless, multi-provider failover; optional).</li>
+    <li><strong>PWA-installable</strong>, offline-capable.</li>
+    <li><strong>100% in-browser</strong> — no upload, no signup, no tracking.</li>
+  </ul>
+
+  <h2>Links</h2>
+  <ul>
+    <li>Live app: <a href="https://qr.oriz.in">qr.oriz.in</a></li>
+    <li>Source: <a href="https://github.com/chirag127/oriz-qr">github.com/chirag127/oriz-qr</a></li>
+    <li>For LLMs/agents: <a href="https://qr.oriz.in/llms.txt">llms.txt</a> · <a href="https://qr.oriz.in/llms-full.txt">llms-full.txt</a></li>
+  </ul>
+
+  <footer>
+    MIT © 2026 Chirag Singhal · This page is about the project; the app lives at <a href="https://qr.oriz.in">qr.oriz.in</a>.
+  </footer>
+</main>
+</body>
+</html>
