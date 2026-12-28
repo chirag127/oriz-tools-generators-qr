@@ -398,10 +398,11 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
                 </TabsTrigger>
               ))}
             </TabsList>
+            <TabsContent value={type}>
+              <TypeForm type={type} fields={fields} set={set} />
+            </TabsContent>
           </Tabs>
         </div>
-
-        <TypeForm type={type} fields={fields} set={set} />
 
         <fieldset className="space-y-3 rounded-lg border p-4">
           <legend className="px-1 text-sm font-medium text-muted-foreground">Style &amp; robustness</legend>
@@ -501,6 +502,8 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
         </div>
 
         {!empty && (
+          <section aria-label="QR output">
+            <h2 className="mb-2 text-lg font-semibold">QR output</h2>
           <Accordion type="single" collapsible className="rounded-lg border bg-background px-3">
             <AccordionItem value="payload">
               <AccordionTrigger className="py-3 text-muted-foreground">Encoded payload</AccordionTrigger>
@@ -509,6 +512,7 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+          </section>
         )}
       </div>
     </div>
@@ -765,9 +769,8 @@ export default function Studio() {
   }, [])
 
   return (
-    <div className="space-y-5">
+    <Tabs value={mode} onValueChange={(v) => setMode(v as 'generate' | 'scan')} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-        <Tabs value={mode} onValueChange={(v) => setMode(v as 'generate' | 'scan')}>
           <TabsList aria-label="Mode">
             <TabsTrigger value="generate" className="px-4">
               Generate
@@ -776,12 +779,12 @@ export default function Studio() {
               Scan
             </TabsTrigger>
           </TabsList>
-        </Tabs>
         <p className="text-sm text-muted-foreground">
           {mode === 'generate' ? 'Live preview updates as you type.' : 'Camera or image decoding, 100% local.'}
         </p>
       </div>
-      {mode === 'generate' ? <Generator type={type} setType={setType} /> : <Scanner />}
-    </div>
+      <TabsContent value="generate"><Generator type={type} setType={setType} /></TabsContent>
+      <TabsContent value="scan"><Scanner /></TabsContent>
+    </Tabs>
   )
 }
