@@ -48,13 +48,14 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         navigateFallback: '/apps/qr/',
-        navigateFallbackDenylist: [/^\/apps\/qr\/\.well-known\//],
+        navigateFallbackAllowlist: [/^\/apps\/qr\//],
+        navigateFallbackDenylist: [/^\/apps\/qr\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/[^/]*(pollinations\.ai|deepinfra|puter|g4f|gpt4free)/,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'oz-ai',
+              cacheName: 'oriz-app-qr-ai',
               networkTimeoutSeconds: 20,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
