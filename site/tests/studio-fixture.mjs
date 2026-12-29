@@ -16,7 +16,7 @@ const bundle = await build({
   platform: 'browser',
   format: 'esm',
   jsx: 'automatic',
-  external: ['@chirag127/oz-ai'],
+  external: ['@chirag127/oriz-ai'],
 })
 const server = createServer((req, res) => {
   if (req.url === '/studio.js') {

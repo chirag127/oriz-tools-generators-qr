@@ -47,7 +47,7 @@ jobs:
           page = InfoPage()
           page.feed(Path('gh-info/index.html').read_text(encoding='utf-8'))
           assert {'html', 'head', 'title', 'body', 'main'} <= page.tags
-          assert 'https://qr.oriz.in' in page.links
+          assert 'https://oriz.in/apps/qr/' in page.links
           PY
 
   deploy:

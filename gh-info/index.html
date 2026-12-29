@@ -9,9 +9,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -44,9 +53,9 @@
   <p class="note">This is the project info page. Looking for the tool itself? Open the live app below.</p>
 
   <div class="cta">
-    <a class="btn btn--primary" href="https://qr.oriz.in">Open the live app →</a>
+    <a class="btn btn--primary" href="https://oriz.in/apps/qr/">Open the live app →</a>
     <a class="btn" href="https://github.com/chirag127/oriz-qr">Source on GitHub</a>
-    <a class="btn" href="https://qr.oriz.in/llms.txt">llms.txt</a>
+    <a class="btn" href="https://oriz.in/apps/qr/llms.txt">llms.txt</a>
   </div>
 
   <h2>What it is</h2>
@@ -73,13 +82,13 @@
 
   <h2>Links</h2>
   <ul>
-    <li>Live app: <a href="https://qr.oriz.in">qr.oriz.in</a></li>
+    <li>Live app: <a href="https://oriz.in/apps/qr/">oriz.in/apps/qr/</a></li>
     <li>Source: <a href="https://github.com/chirag127/oriz-qr">github.com/chirag127/oriz-qr</a></li>
-    <li>For LLMs/agents: <a href="https://qr.oriz.in/llms.txt">llms.txt</a> · <a href="https://qr.oriz.in/llms-full.txt">llms-full.txt</a></li>
+    <li>For LLMs/agents: <a href="https://oriz.in/apps/qr/llms.txt">llms.txt</a> · <a href="https://oriz.in/apps/qr/llms-full.txt">llms-full.txt</a></li>
   </ul>
 
   <footer>
-    MIT © 2026 Chirag Singhal · This page is about the project; the app lives at <a href="https://qr.oriz.in">qr.oriz.in</a>.
+    MIT © 2026 Chirag Singhal · This page is about the project; the app lives at <a href="https://oriz.in/apps/qr/">oriz.in/apps/qr/</a>.
   </footer>
 </main>
 </body>

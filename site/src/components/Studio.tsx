@@ -338,7 +338,7 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
     setAiBusy(true)
     setAiMsg('Thinking...')
     try {
-      const { createAiClient } = await import('@chirag127/oz-ai')
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       const ai = createAiClient()
       const reply = await ai.chat({
         messages: [

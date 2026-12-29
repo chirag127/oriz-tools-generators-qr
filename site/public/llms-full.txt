@@ -1,6 +1,6 @@
 # oriz-qr — Free QR Code Generator & Scanner
 
-**Live app:** https://qr.oriz.in
+**Live app:** https://oriz.in/apps/qr/
 **Source:** https://github.com/chirag127/oriz-qr
 **License:** MIT
 
@@ -52,7 +52,7 @@ Choose a type with the tabs, then fill its fields. The QR re-renders live on eve
 
 ### AI describe (optional)
 
-A text box labeled "Describe it (AI)" accepts natural language, e.g. `wifi for guests, password hunter2`. Press Make (or Enter). The tool calls the shared `@chirag127/oz-ai` g4f client with multi-provider failover, picks the matching payload type, and fills the fields. If AI is unavailable it shows "AI unavailable — fill the fields manually" and the tool keeps working normally.
+A text box labeled "Describe it (AI)" accepts natural language, e.g. `wifi for guests, password hunter2`. Press Make (or Enter). The tool calls the shared `@chirag127/oriz-ai` g4f client with multi-provider failover, picks the matching payload type, and fills the fields. If AI is unavailable it shows "AI unavailable — fill the fields manually" and the tool keeps working normally.
 
 ---
 

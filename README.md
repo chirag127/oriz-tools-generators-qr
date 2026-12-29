@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-qr?style=flat-square)](https://github.com/chirag127/oriz-qr/commits)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 
-**Live app:** https://qr.oriz.in · **GHP landing:** https://chirag127.github.io/oriz-qr/ · **Repo:** https://github.com/chirag127/oriz-qr
+**Live app:** https://oriz.in/apps/qr/ · **GHP landing:** https://chirag127.github.io/oriz-qr/ · **Repo:** https://github.com/chirag127/oriz-qr
 
 If this is useful, please ⭐ [star the repo](https://github.com/chirag127/oriz-qr) — it helps others find it.
 
@@ -88,7 +88,7 @@ Issues and PRs welcome. Keep it client-side and dependency-light; add a vitest c
 
 ## Status
 
-Stable and live at https://qr.oriz.in.
+Stable and live at https://oriz.in/apps/qr/.
 
 ## License
 

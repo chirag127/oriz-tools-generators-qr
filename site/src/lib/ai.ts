@@ -1,6 +1,6 @@
 /**
  * Turn AI free-text into a structured QR intent. The network call lives in
- * @chirag127/oz-ai; this module owns the prompt + the (testable) JSON parser.
+ * @chirag127/oriz-ai; this module owns the prompt + the (testable) JSON parser.
  */
 import type { PayloadType } from './payload'
 
