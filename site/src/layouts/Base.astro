@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 import { pwaInfo } from 'virtual:pwa-info'
 
 interface Props {
@@ -66,7 +66,7 @@ const more = [
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <script is:inline src={`${base}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz QR" homeHref={base} section="QR" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz QR" homeHref={base} nav={nav} tools={tools} />
   <slot />
   <Footer
     slot="footer"
@@ -77,6 +77,8 @@ const more = [
     toolsTitle="QR Types"
     tools={tools}
     more={more}
+    legalBase="https://oriz.in"
+    home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `}
     credit="Manual QR tools run on-device."
   />
 </Base>
