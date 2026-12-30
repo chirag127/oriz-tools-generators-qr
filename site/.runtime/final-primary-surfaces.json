@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "color",
+    "conversion": true
+  },
+  {
+    "slug": "color",
+    "width": 390,
+    "choice": "light",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "color",
+    "width": 390,
+    "choice": "dark",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "color",
+    "width": 1280,
+    "choice": "light",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "color",
+    "width": 1280,
+    "choice": "dark",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "diagram",
+    "download": "oriz-sequencediagram.svg"
+  },
+  {
+    "slug": "diagram",
+    "width": 390,
+    "choice": "light",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "diagram",
+    "width": 390,
+    "choice": "dark",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "diagram",
+    "width": 1280,
+    "choice": "light",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "diagram",
+    "width": 1280,
+    "choice": "dark",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "qr",
+    "download": "oriz-qr.svg"
+  },
+  {
+    "slug": "qr",
+    "width": 390,
+    "choice": "light",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "qr",
+    "width": 390,
+    "choice": "dark",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "qr",
+    "width": 1280,
+    "choice": "light",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "qr",
+    "width": 1280,
+    "choice": "dark",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "images",
+    "download": "icon-192-resize.jpg"
+  },
+  {
+    "slug": "images",
+    "width": 390,
+    "choice": "light",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "images",
+    "width": 390,
+    "choice": "dark",
+    "state": {
+      "width": 390,
+      "scroll": 390,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  },
+  {
+    "slug": "images",
+    "width": 1280,
+    "choice": "light",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": false,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(247, 245, 240)"
+    }
+  },
+  {
+    "slug": "images",
+    "width": 1280,
+    "choice": "dark",
+    "state": {
+      "width": 1280,
+      "scroll": 1280,
+      "dark": true,
+      "header": true,
+      "mainFont": "16px",
+      "background": "rgb(17, 24, 32)"
+    }
+  }
+]

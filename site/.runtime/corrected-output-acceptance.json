@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "color",
+    "action": "conversion"
+  },
+  {
+    "slug": "diagram",
+    "action": "guard-and-svg",
+    "download": "oriz-diagram.svg",
+    "resourceRequests": 0
+  },
+  {
+    "slug": "qr",
+    "action": "svg-and-scan",
+    "download": "oriz-qr.svg"
+  },
+  {
+    "slug": "images",
+    "action": "resize-jpeg",
+    "download": "icon-192-resize.jpg"
+  },
+  {
+    "slug": "color",
+    "action": "notice-offline-navigation",
+    "status": 200
+  },
+  {
+    "slug": "diagram",
+    "action": "notice-offline-navigation",
+    "status": 200
+  },
+  {
+    "slug": "qr",
+    "action": "notice-offline-navigation",
+    "status": 200
+  },
+  {
+    "slug": "images",
+    "action": "notice-offline-navigation",
+    "status": 200
+  }
+]

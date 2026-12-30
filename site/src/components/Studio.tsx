@@ -276,6 +276,9 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
           color: { dark: fg, light: bg },
         })
         if (cancelled) return
+        // qrcode sets pixel dimensions inline; keep the 512px bitmap but let the preview fit its container.
+        canvas.style.removeProperty('width')
+        canvas.style.removeProperty('height')
         if (logo) drawLogo(canvas, logo)
       } catch (e) {
         if (!cancelled) setErr(e instanceof Error ? e.message : 'Render failed')
@@ -458,7 +461,7 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
       </div>
 
       <div className="space-y-4 rounded-xl border bg-muted/30 p-4 lg:sticky lg:top-6">
-        <div className="relative grid aspect-square place-items-center overflow-hidden rounded-lg border bg-background p-3">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg border bg-background p-3">
           {empty ? (
             <p className="px-4 text-center text-sm text-muted-foreground">
               {over ? `Too much data: ${bytes} bytes, the limit at robustness ${ecc} is ${QR_MAX_BYTES[ecc]}. Shorten it or lower robustness.` : 'Fill a field on the left to generate your QR code.'}
@@ -468,7 +471,7 @@ function Generator({ type, setType }: { type: PayloadType; setType: (t: PayloadT
               ref={canvasRef}
               width={512}
               height={512}
-              className="qr-canvas h-full w-full object-contain"
+              className="qr-canvas h-auto w-full min-w-0 object-contain"
               aria-label="Generated QR code"
             />
           )}

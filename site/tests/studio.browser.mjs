@@ -4,6 +4,15 @@ async page => {
     return url.hostname === '127.0.0.1' ? route.continue() : route.abort()
   })
   await page.goto('http://127.0.0.1:4419/')
+  // Give the isolated fixture the same square preview constraints as the app.
+  await page.addStyleTag({ content: 'canvas.qr-canvas { width: 100%; height: auto; min-width: 0; } canvas.qr-canvas:has(+ *) { max-width: 100%; } div:has(> canvas.qr-canvas) { display: flex; width: 240px; height: 240px; align-items: center; justify-content: center; overflow: hidden; }' })
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('canvas[aria-label="Generated QR code"]')
+    if (!canvas || canvas.width !== 512 || canvas.height !== 512) return false
+    const rect = canvas.getBoundingClientRect()
+    const box = canvas.parentElement.getBoundingClientRect()
+    return rect.width > 0 && Math.abs(rect.width - rect.height) < 1 && rect.top >= box.top && rect.bottom <= box.bottom && rect.left >= box.left && rect.right <= box.right
+  })
   await page.getByRole('tab', { name: 'Scan', exact: true }).click()
   await page.evaluate(() => {
     const canvas = document.createElement('canvas')

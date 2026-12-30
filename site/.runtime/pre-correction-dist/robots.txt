@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oriz.in/apps/qr/sitemap-index.xml

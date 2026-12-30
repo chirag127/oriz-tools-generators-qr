@@ -37,7 +37,7 @@ flowchart LR
 - **Export** — download as PNG (canvas) or crisp SVG (vector).
 - **Scan** — live camera decode (`getUserMedia` + `jsQR`) or decode a dropped/picked image.
 - **AI describe (optional)** — type "a URL code for https://example.com" and it fills the right fields. Sends that prompt through the shared `@chirag127/oz-ai` client to external AI providers. Do not include passwords or personal information. If AI is down, manual entry still works.
-- **PWA-installable**, offline-capable after first load.
+- **PWA-installable**, offline-capable after first load. The updated app removes its former AI response cache when it loads or reconnects, while preserving offline app assets. An offline client cannot receive that update, and an older open tab may recreate the cache until its service worker updates.
 
 ## Tech stack
 

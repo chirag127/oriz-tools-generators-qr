@@ -1,0 +1,34 @@
+# oriz-qr
+
+> Free, 100% client-side QR code studio at oriz.in/apps/qr/ — generate QR codes for links, text, Wi-Fi, contacts (vCard), UPI payments, email and SMS; restyle colors + logo; and scan any QR with your camera or a dropped image. Everything runs in your browser: no upload, no signup, no tracking.
+
+## App
+
+- [QR studio (Generate + Scan)](https://oriz.in/apps/qr/): single-page studio with a Generate tab and a Scan tab. Pick a payload type, fill fields, restyle, export PNG/SVG — or switch to Scan to decode.
+
+## Generate — payload types
+
+- [URL](https://oriz.in/apps/qr/): encode any web link.
+- [Text](https://oriz.in/apps/qr/): encode arbitrary plain text.
+- [Wi-Fi](https://oriz.in/apps/qr/): SSID + password + security (WPA/WPA2, WEP, none) + hidden flag; phones join on scan.
+- [Contact (vCard 3.0)](https://oriz.in/apps/qr/): name, org, title, phone, email, website, address.
+- [UPI payment](https://oriz.in/apps/qr/): VPA (pa), payee name (pn), optional amount (am) + note (tn) — Indian UPI intent link.
+- [Email](https://oriz.in/apps/qr/): recipient, subject, body → mailto QR.
+- [SMS](https://oriz.in/apps/qr/): phone + message → sms QR.
+
+## Customize + export
+
+- [Restyle](https://oriz.in/apps/qr/): choose ink + paper colors, drop a center logo, set error-correction L/M/Q/H (use Max for logos).
+- [Export](https://oriz.in/apps/qr/): download as PNG (raster) or SVG (vector).
+- [AI describe](https://oriz.in/apps/qr/): type plain language (e.g. "wifi for guests, password hunter2") and the tool picks the type + fills fields via the shared g4f AI client; works manually if AI is down.
+
+## Scan
+
+- [Scan with camera](https://oriz.in/apps/qr/): live decode via getUserMedia + jsQR, on-device.
+- [Decode image](https://oriz.in/apps/qr/): drop or pick a QR image; decoded locally, open-link + copy actions.
+
+## About
+
+- [Full text for LLMs](https://oriz.in/apps/qr/llms-full.txt): complete site content as markdown.
+- [Project info page](https://chirag127.github.io/oriz-qr/): what oriz-qr is, features, tech.
+- [Source (GitHub)](https://github.com/chirag127/oriz-qr): MIT-licensed source.

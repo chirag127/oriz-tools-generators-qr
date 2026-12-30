@@ -46,22 +46,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}', 'THIRD_PARTY_NOTICES.txt'],
         navigateFallback: '/apps/qr/',
         navigateFallbackAllowlist: [/^\/apps\/qr\//],
-        navigateFallbackDenylist: [/^\/apps\/qr\/(?:api|\.well-known)(?:[/?]|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/[^/]*(pollinations\.ai|deepinfra|puter|g4f|gpt4free)/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-qr-ai',
-              networkTimeoutSeconds: 20,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
+        navigateFallbackDenylist: [/^\/apps\/qr\/(?:api|\.well-known)(?:[/?]|$)/, /^\/apps\/qr\/THIRD_PARTY_NOTICES\.txt(?:[?]|$)/],
       },
     }),
   ],

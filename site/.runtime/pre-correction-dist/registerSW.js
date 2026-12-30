@@ -1,0 +1,1 @@
+`serviceWorker`in navigator&&navigator.serviceWorker.register(`/apps/qr/sw.js`,{scope:`/apps/qr/`,type:`classic`,updateViaCache:`imports`});
